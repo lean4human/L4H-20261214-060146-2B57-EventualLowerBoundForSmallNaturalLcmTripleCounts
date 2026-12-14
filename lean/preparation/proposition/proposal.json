@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an infinite strictly increasing sequence $A=(a_i)_{i\\ge 1}$ of positive integers",
+      "id": "sequence",
+      "lean_fragment": "∃ (a : ℕ → ℕ) (c X₀ : ℝ),\n  0 < a 0 ∧ StrictMono a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{lcm}(a_i,a_{i+1},a_{i+2})<X$",
+      "id": "natural-lcm",
+      "lean_fragment": "(((Finset.range k).lcm (fun m => a (i + m)) : ℕ) : ℝ) < X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "用 $F(A,X,3)$ 表示满足 $\\operatorname{lcm}(a_i,a_{i+1},a_{i+2})<X$ 的起始下标 $i\\ge 1$ 的个数。",
+      "id": "index-count",
+      "lean_fragment": "let F : (ℕ → ℕ) → ℝ → ℕ → ENat :=\n  fun a X k => {i : ℕ | (((Finset.range k).lcm (fun m => a (i + m)) : ℕ) : ℝ) < X}.encard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在这样的序列 $A$ 和常数 $c>0$",
+      "id": "fixed-coefficient",
+      "lean_fragment": "∃ (a : ℕ → ℕ) (c X₀ : ℝ),\n  0 < a 0 ∧ StrictMono a ∧ 0 < c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "序列 $A$ 和常数 $c$ 的选择对所有实数 $X\\ge X_0$ 都相同，其中 $X_0>1$ 是某个实数阈值。",
+      "id": "eventual-real-threshold",
+      "lean_fragment": "1 < X₀ ∧\n    ∀ X : ℝ, X₀ ≤ X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F(A,X,3)>cX^{1/3}\\log X$$",
+      "id": "strict-lower-bound",
+      "lean_fragment": "(c * X ^ (1 / 3 : ℝ) * Real.log X).toEReal < (F a X 3 : EReal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cfa9d588a887cbfb5de4d8763d1acb5fa9e761d5",
+  "reading": {
+    "en": {
+      "contribution": "The formulation counts starting indices after computing the natural number least common multiple of each triple and comparing it with a real threshold. It expresses the eventual bound as a proposition with a fixed sequence and a fixed positive coefficient.",
+      "credit": "Paul Erdős posed the supplementary question. Erdős and Szemerédi established the infinitely often lower bound reported in the paper. Kenta Kitamura formalized a refutation of the proposed eventual bound.",
+      "motivation": "Erdős and Szemerédi found a sequence reaching the reported lower bound at arbitrarily large thresholds. Erdős asks whether one sequence can maintain that rate throughout an entire tail of thresholds.",
+      "statement": "For an infinite strictly increasing sequence $A=(a_i)_{i\\ge 1}$ of positive integers, let $F(A,X,3)$ count the starting indices $i\\ge 1$ for which $\\operatorname{lcm}(a_i,a_{i+1},a_{i+2})<X$. Does there exist a sequence $A$ of this kind and a constant $c>0$ such that\n$$F(A,X,3)>cX^{1/3}\\log X$$\nfor all sufficiently large real $X$?",
+      "title": "Eventual lower bound for the count of consecutive triples with small least common multiple"
+    },
+    "zh": {
+      "contribution": "形式化先在自然数中求每个连续三项窗口的最小公倍数，再与实数阈值比较并按起点计数。该命题要求一个固定序列和一个固定的正常数在所有充分大的阈值上达到下界。",
+      "credit": "补问由保罗·埃尔德什提出。埃尔德什和恩德雷·塞迈雷迪给出了文中报告的无穷多次下界。Kenta Kitamura形式化否证了最终下界。",
+      "motivation": "埃尔德什和塞迈雷迪给出一个序列，使报告的下界在任意大的阈值处取得。埃尔德什进一步询问，同一个序列能否在整个阈值尾区间保持这个下界量级。",
+      "statement": "设 $A=(a_i)_{i\\ge 1}$ 是一个严格递增的无穷正整数序列。用 $F(A,X,3)$ 表示满足 $\\operatorname{lcm}(a_i,a_{i+1},a_{i+2})<X$ 的起始下标 $i\\ge 1$ 的个数。是否存在这样的序列 $A$ 和常数 $c>0$，使得对所有充分大的实数 $X$，都有\n$$F(A,X,3)>cX^{1/3}\\log X\\,?$$",
+      "title": "连续三项最小公倍数低于阈值的计数下界（埃尔德什问题 873 补问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-060146-2B57-EventualLowerBoundForSmallNaturalLcmTripleCounts",
+  "review_scope": {
+    "boundary_cases": "取 a(i)=i+1，窗口末项 i+3 整除自然数最小公倍数，且最小公倍数为正，故 X=2 时集合为空且计数为零。首窗口最小公倍数为 6，在 X=6 时排除，在 X=6.5 时纳入。X=X₀ 属于全称范围。",
+    "correspondence": {
+      "conclusion": "目标的正向断言是存在一组见证，使计数严格超过 c 乘 X 的实数三分之一次幂与自然对数的乘积。将计数和实下界嵌入 EReal 后保留通常的严格次序。",
+      "correspondence": "纸本一基下标 j 对应 Lean 的 i=j−1。严格小于的窗口筛选与严格大于的下界均逐项保留。正向证明给出原问的肯定答案，证明同一闭合命题的否定给出否定答案。",
+      "definitions": "印本第 47–48 页按满足严格上界的起始下标计数。窗口长度三给出三个自然数偏移。先在 ℕ 求最小公倍数，随后嵌入 ℝ 与阈值比较。计数是这些下标的集合基数。",
+      "hypotheses": "首项正加 StrictMono 保证零基无限自然数序列每项正且严格递增。系数 c 与起算阈值 X₀ 都是实数且先于全称 X 选定，要求 c>0 与 X₀>1。",
+      "reviewer": "site-review-sY1QdkyHQOXY39YnCQj30GVE8M6dbXTomhNG832oqG0",
+      "scope": "题面登记末句的固定三项、全充分大尺度问法。式（1）允许窗口长度随序列和指数而选。式（2）的三项上界与式（3）的无上界一组阈值下界是原文报告的相关结果。外部定理覆盖末句。",
+      "source_statement": "HAL hal-01108666v1 的 1992 年期刊印本第 48 页式（3）后，Paul Erdős 单独问能否让同一序列在每个尺度达到式（3）下界。按上一句的渐近语境将每个尺度落实为所有充分大的实阈值。"
+    },
+    "dependencies": "印本第 47–48 页给出定义和问题。目标只导入 Mathlib。外部否证依赖固定版本 RealBridge.lean 的全实数尾段结论及 RealCount.lean、GlobalBound.lean 中明确定义的自然数窗口。站内目标准入与否证验收各以题仓相应提交的正式 CI 和同次产物为据。",
+    "domains": "序列、起始下标与窗口偏移在 ℕ。筛选阈值、起算阈值、系数、幂和对数在 ℝ。Set.encard 取 ENat，最终比较在 EReal。有效序列的窗口下标满足 i<X，计数有限。",
+    "nonvacuity": "a(i)=i+1 满足序列假设。该序列在 X=6.5 时已有首个符合条件的窗口。每个实 X₀ 都有非空实尾区间。低阈值的零计数不会否决一个可选更高 X₀ 的最终下界。",
+    "preparer": "site-publication-cfa9d588a887cbfb5de4d8763d1acb5fa9e761d5",
+    "reviewer": "site-review-sY1QdkyHQOXY39YnCQj30GVE8M6dbXTomhNG832oqG0",
+    "source_sha256": "7fc051c95cff7421eb10071820de7579813310ae6588c426f59002a7299cc3e6",
+    "target_digest": "6830c9777181b2a44b9d4482670379093c9f2e460a5a3482ad58c24c397c7ba8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 48, the sentence after equation (3). The count is defined on printed pages 47–48.",
+    "path": "README.md",
+    "prior_credit": "Erdős poses this question in his account of the joint work with Szemerédi. Erdős and Szemerédi give the infinitely-often lower bound in equation (3). Kenta Kitamura formalized a refutation covering every strictly increasing sequence of positive integers and every positive lower-bound coefficient.",
+    "revision": "cfa9d588a887cbfb5de4d8763d1acb5fa9e761d5",
+    "sha256": "7fc051c95cff7421eb10071820de7579813310ae6588c426f59002a7299cc3e6"
+  },
+  "source_digest": "7fc051c95cff7421eb10071820de7579813310ae6588c426f59002a7299cc3e6",
+  "sources": {
+    "README.md": {
+      "sha256": "7fc051c95cff7421eb10071820de7579813310ae6588c426f59002a7299cc3e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet F : (ℕ → ℕ) → ℝ → ℕ → ENat :=\n  fun a X k => {i : ℕ | (((Finset.range k).lcm (fun m => a (i + m)) : ℕ) : ℝ) < X}.encard\n∃ (a : ℕ → ℕ) (c X₀ : ℝ),\n  0 < a 0 ∧ StrictMono a ∧ 0 < c ∧ 1 < X₀ ∧\n    ∀ X : ℝ, X₀ ≤ X →\n      (c * X ^ (1 / 3 : ℝ) * Real.log X).toEReal < (F a X 3 : EReal)\n)\n",
+    "state": "preparing",
+    "target_digest": "6830c9777181b2a44b9d4482670379093c9f2e460a5a3482ad58c24c397c7ba8"
+  },
+  "target_id": "proposition"
+}
