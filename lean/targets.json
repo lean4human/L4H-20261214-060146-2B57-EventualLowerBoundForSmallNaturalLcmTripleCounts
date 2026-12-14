@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-060146-2B57-EventualLowerBoundForSmallNaturalLcmTripleCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6830c9777181b2a44b9d4482670379093c9f2e460a5a3482ad58c24c397c7ba8",
+      "source": {
+        "revision": "99e56399093eaeb3c460cf07889f7816c8b779a8",
+        "path": "README.md",
+        "sha256": "b1cfcb80ce32315eb27da6008deb91e5d74857df7983333de43bcc9b4653b25e",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 48, the sentence after equation (3). The count is defined on printed pages 47–48.",
+        "prior_credit": "Erdős poses this question in his account of the joint work with Szemerédi. Erdős and Szemerédi give the infinitely-often lower bound in equation (3). Kenta Kitamura formalized a refutation covering every strictly increasing sequence of positive integers and every positive lower-bound coefficient."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an infinite strictly increasing sequence $A=(a_i)_{i\\ge 1}$ of positive integers, let $F(A,X,3)$ count the starting indices $i\\ge 1$ for which $\\operatorname{lcm}(a_i,a_{i+1},a_{i+2})<X$. Does there exist a sequence $A$ of this kind and a constant $c>0$ such that\n$$F(A,X,3)>cX^{1/3}\\log X$$\nfor all sufficiently large real $X$?",
+          "title": "Eventual lower bound for the count of consecutive triples with small least common multiple",
+          "value": "This proposition tests whether one sequence can attain the order of the reported triple lower bound at all sufficiently large thresholds."
+        },
+        "zh": {
+          "statement": "设 $A=(a_i)_{i\\ge 1}$ 是一个严格递增的无穷正整数序列。用 $F(A,X,3)$ 表示满足 $\\operatorname{lcm}(a_i,a_{i+1},a_{i+2})<X$ 的起始下标 $i\\ge 1$ 的个数。是否存在这样的序列 $A$ 和常数 $c>0$，使得对所有充分大的实数 $X$，都有\n$$F(A,X,3)>cX^{1/3}\\log X\\,?$$",
+          "title": "连续三项最小公倍数低于阈值的计数下界（埃尔德什问题 873 补问）",
+          "value": "这个命题检验能否用同一个序列在所有充分大的阈值达到原文报告的三项下界量级。"
+        }
+      }
+    }
+  }
 }
