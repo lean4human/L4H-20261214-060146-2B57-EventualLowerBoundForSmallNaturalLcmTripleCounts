@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 下标 0 对应题面第一项。若 a 0 等于 0 则候选被排除，若存在相邻相等项也被 StrictMono 排除。",
+      "clause": "sequence",
+      "conclusion": "该存在量词提供式（3）需要的一个候选无限序列，并将其与固定系数及起算阈值置于同一个见证中。",
+      "definitions": "以 Lean 的自然数 i 对应纸本的一基下标 i+1，函数值自然数与题面正整数由正性条件对应。",
+      "dependencies": "使用自然数次序、严格单调推出单调及零为最小元。这些性质也给出外部定理要求的逐项正性。",
+      "hypotheses": "a 0>0 且 StrictMono a。对任意 i，由 0≤i 得 a 0≤a i，因此每项都严格为正。",
+      "nonvacuity": "a(i)=i+1 明确给出满足正性和严格递增的无限序列。是否达到最终下界由剩余条件判定。",
+      "quantifiers": "存在一个定义在所有自然数上的函数 a。选定 a 后才考察任意实阈值，每次计数共用同一序列。",
+      "scope_and_credit": "印本称严格递增整数序列。即使允许有限个非正首项，去掉这一前缀只少有限个窗口，而 X 的三分之一次幂乘对数趋于无穷。适当降低正常数即可将最终下界传给正整数尾序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对 a(i)=i+1，末项 i+3 至少为三且整除正最小公倍数，因此 X=2 时所有起点均不满足筛选谓词。",
+      "clause": "natural-lcm",
+      "conclusion": "集合谓词当且仅当起点处三个相邻正整数的最小公倍数严格低于给定实数 X。",
+      "definitions": "内层 ℕ 注解固定 Finset.lcm 的值域。外层 ℝ 注解将所得自然数嵌入实数，再与 X 作严格比较。",
+      "dependencies": "Finset.range 3 枚举三个自然数偏移。自然数最小公倍数的结合律、交换律和单位元一将其化为嵌套 Nat.lcm。",
+      "hypotheses": "已选序列的值为自然数且逐项为正。由此每个三项自然数最小公倍数为正，并且被窗口每一项整除。",
+      "nonvacuity": "同一序列的首窗口为一、二、三，最小公倍数为六。在 X=6.5 时这个窗口满足筛选条件。",
+      "quantifiers": "每个自然数起点 i 分别检验窗口条件。命题调用 F 时固定 k 为三，因此枚举偏移零、一、二。",
+      "scope_and_credit": "对应印本第 47 页末的最小公倍数定义及第 48 页式（3）中固定的三项窗口。外部 GlobalBound.lean 的 windowLcm 同样返回 ℕ。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X=2 且 a(i)=i+1 时，目标的集合基数是 ENat 的零，外部前缀计数是自然数的零。X=6 时首窗口因严格小于而排除。",
+      "clause": "index-count",
+      "conclusion": "所有符合条件的下标都在 range (Nat.ceil X) 内。与同一谓词筛选所得有限集的自然数基数相等，嵌入 ENat 后就是目标计数。",
+      "definitions": "Set.encard 取起始下标集合的 ENat 基数。多个窗口即使有同一个最小公倍数，也各按自己的起点计入。",
+      "dependencies": "使用自然数向实数的保序嵌入和 i<X 推出 i<Nat.ceil X。固定 RealCount.lean 第 17–45 行定义计数并证明前缀界。",
+      "hypotheses": "对正且严格递增的 a，有 a i≥i+1。a i 整除正的窗口最小公倍数，因此每个符合条件的 i 都满足 i<X。",
+      "nonvacuity": "在 a(i)=i+1 和 X=6.5 时，首窗口使计数至少为一。对每个有效序列与有限实阈值，计数均可用有限自然数表示。",
+      "quantifiers": "每个实数 X 对应一次集合计数。集合遍历全部自然数起点，每个满足谓词的起点计一次。",
+      "scope_and_credit": "Erdős 按下标定义 F。Kitamura 的 F_A 用有限前缀表示同一计数。两者的比较通过集合成员等价与有限卡数完成。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c=0 与负系数被排除。若已有系数 c 的最终弱下界，在 X>1 上把系数减半即可获得严格下界。",
+      "clause": "fixed-coefficient",
+      "conclusion": "本子项要求存在一个严格正常数，配合同一序列在所选尾区间达到式（3）的严格下界。",
+      "definitions": "Lean 的 c : ℝ 对应式（3）的正比例常数 c₂，题面改用字母 c，量级和依赖范围相同。",
+      "dependencies": "式（3）提供正常数下界形式。实次幂对正底数取正值，Real.log 在 X>1 时为正，保证缩小系数时严格性成立。",
+      "hypotheses": "0<c 是独立的合取条件。每个用于下界的 X 都大于 1，使 X 的三分之一次幂与自然对数的乘积为正。",
+      "nonvacuity": "系数的取值包含例如一和二分之一。对每个固定正常数，乘积随 X 趋于无穷，因而下界条件具有实质要求。",
+      "quantifiers": "序列 a、实系数 c 与实起算阈值 X₀ 都在全称 X 之前选定。c 可以与 a 一起选择，并对整个尾区间固定。",
+      "scope_and_credit": "式（3）由 Erdős 与 Szemerédi 报告。末句将同一序列及同一常数的要求扩到整个尾区间，归于写下末句的 Erdős。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对任何有效序列，X=2 时计数为零而正常数给出的下界为正。固定低阈值可检验字面全正实量词，最终式的否证须在任意 X₀ 之上找到反例。",
+      "clause": "eventual-real-threshold",
+      "conclusion": "式（3）在任意大的阈值有下界是存在一组无上界阈值的结果。冻结目标问能否令所有充分大的实阈值都满足下界。",
+      "definitions": "标准实数 atTop 的最终成立等价于在某个实数起算点及其以上成立。可增大起算点以满足 X₀>1。",
+      "dependencies": "原文式（3）的渐近语境支撑最终解释。若先按整数阈值读，单调性给出 F(X)≥F(⌊X⌋)，且大 X 时 ⌊X⌋≥X/2 及 log⌊X⌋≥log X/2，可用更小的正常数转成实阈值表述。",
+      "hypotheses": "X₀ 为大于一的实数，X₀≤X 包含等号。X 允许非整数阈值，计数定义保留与实数的严格比较。",
+      "nonvacuity": "每个实 X₀ 的尾区间都含 X₀ 和任意大的实数。外部反例可取在 max(2,X₀) 及以上的某个立方阈值。",
+      "quantifiers": "先存在实数 X₀，再全称量化实数 X，并对每个 X≥X₀ 检验下界。序列和系数都位于该全称量词外。",
+      "scope_and_credit": "HAL 印本第 48 页式（3）后末句提供 every X。固定 Formal Conjectures 条目也把它表述为 atTop。准入采用这项有文献依据的渐近解读。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等于下界时目标的严格比较失败。外部结论排除了较弱的最终非严格下界，因此也排除本站所问的最终严格下界。",
+      "clause": "strict-lower-bound",
+      "conclusion": "将下界写在小于号左侧，等价于题面的计数严格大于下界。固定外部定理在某个任意大的 X 给出计数严格小于下界，足以否证存在目标。",
+      "definitions": "Lean 在 ℝ 计算实指数 1/3 的幂、自然对数与乘积，经 toEReal 嵌入。三项计数由 ENat 嵌入 EReal 后作保序比较。",
+      "dependencies": "RealBridge.lean 第 64–97 行给出超过任意起算点的反例，第 138–146 行得出否定。以 RealCount.lean 的前缀界和自然数窗口等价将 F_A 的实数计数比较转移到 EReal。",
+      "hypotheses": "X≥X₀>1、c>0 使实下界为正。序列条件保证有限计数，所以两侧的扩展实数次序就是对应实量次序。",
+      "nonvacuity": "在 X>1 时实下界为正，零计数不能满足它。可选阈值 X₀ 使单次低值失败不构成反证，因此需要外部定理的任意大反例。",
+      "quantifiers": "每个落在给定尾区间内的实数 X 都须满足同一个严格不等式。固定常数和序列不随阈值改变。",
+      "scope_and_credit": "原文式（3）提供严格不等式。Kitamura 的固定否证覆盖每个候选 a、c 和任意 X₀。证明 wishpool_target_prop 给肯定答案，证明其否定给否定答案。题仓固定提交回执决定站内状态。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "19e0d6960866bd6a68fda3414e8abe4d861e6b7d67d41c1d535e82301bb9dda0",
+  "repository": "lean4human/L4H-20261214-060146-2B57-EventualLowerBoundForSmallNaturalLcmTripleCounts",
+  "reviewer_operation": "site-review-sY1QdkyHQOXY39YnCQj30GVE8M6dbXTomhNG832oqG0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原件是 Paul Erdős 的 Some of my forgotten problems in number theory，Hardy-Ramanujan Journal 15（1992），34–50 页，DOI 10.46298/hrj.1992.125，HAL hal-01108666v1。印本 47–48 页定义 F 并说明式（1），第 48 页报告式（2）及对无上界一组 X 成立的严格下界式（3），随后写道 “Perhaps there is a sequence A for which (3) holds for every X.” 取渐近的全充分大实尺度解读，冻结的正向存在命题完整表达末句。X=2 对任意正整数严格递增序列已给出字面全正阈值版本的零计数，因此此低阈值现象与有效的渐近否证分别核对。原文未给末句的解答，修订 3 中的 open-question 和研究论文、数论及 Erdős 问题标签有据。引文按 1992 年原文署名 Erdős，式（3）归功于 Erdős 与 Szemerédi，后续固定形式化否证归功于 Kitamura。管理引文已将该固定否证登记为 prior-solution。固定版 RealBridge.lean 在每个序列、正系数、初始阈值下找出至少 max(2,X₀) 的实数反例阈值。RealCount.lean 指定自然数窗口，有限前缀与冻结集合计数按成员等价吻合。外部许可证为固定提交的 Apache 2.0。本次完成来源与目标对应审核，站内 elaboration、证明 CI 与验收由该题正式回执确认。",
+  "source_digest": "7fc051c95cff7421eb10071820de7579813310ae6588c426f59002a7299cc3e6",
+  "target_id": "proposition"
+}
